@@ -1,0 +1,1 @@
+import{j as e}from"./H8SQLjLY.js";var t=0;function n(n){var r=++t;return e(n)+r}export{n as t};

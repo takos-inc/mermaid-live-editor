@@ -19,11 +19,40 @@ const alwaysFullReload = {
   }
 };
 
+/**
+ * Mermaid Live Editor only registers the custom `mermaid` grammar and `json`
+ * (for the config tab). Pruning unused Monaco language definitions and the
+ * bundled CSS/HTML/TypeScript language workers avoids shipping ~9 MiB of dead
+ * worker assets in static edge bundles.
+ * @type {import('vite').PluginOption}
+ */
+const pruneUnusedMonacoLanguages = {
+  name: 'prune-unused-monaco-languages',
+  apply: 'build',
+  enforce: 'pre',
+  load(id) {
+    const normalized = id.replaceAll('\\', '/');
+    if (
+      /monaco-editor\/esm\/vs\/languages\/features\/(?:css|html|typescript)\/register\.js$/.test(
+        normalized
+      ) ||
+      /monaco-editor\/esm\/vs\/languages\/definitions\/[^/]+\/register\.js$/.test(normalized)
+    ) {
+      return 'export {};\n';
+    }
+    return null;
+  }
+};
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'MERMAID_');
 
   return {
+    build: {
+      sourcemap: false
+    },
     plugins: [
+      pruneUnusedMonacoLanguages,
       tailwindcss(),
       sveltekit({
         adapter: adapter({
@@ -31,7 +60,8 @@ export default defineConfig(({ mode }) => {
           pages: 'docs'
         }),
         paths: {
-          base: env.MERMAID_BASE_PATH ?? ''
+          base: env.MERMAID_BASE_PATH ?? '',
+          relative: false
         },
         preprocess: vitePreprocess()
       }),
