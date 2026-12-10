@@ -6,7 +6,12 @@
   "surface": "service",
   "provider": "edge",
   "category": "developer",
-  "tags": ["developer", "diagrams", "mermaid", "markdown"],
+  "tags": [
+    "developer",
+    "diagrams",
+    "mermaid",
+    "markdown"
+  ],
   "suggestedName": "mermaid-live",
   "name": {
     "ja": "Mermaid Live Editor",
@@ -20,5 +25,5 @@
     "ja": "すぐ試せる",
     "en": "Quick start"
   },
-  "iconUrl": "static/favicon.svg"
+  "iconUrl": "static/favicon.png"
 }
