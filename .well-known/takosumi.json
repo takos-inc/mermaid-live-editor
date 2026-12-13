@@ -24,31 +24,6 @@
             "advanced": true
           },
           {
-            "name": "worker_manifest_url",
-            "source": {
-              "kind": "module_default"
-            },
-            "type": "string",
-            "format": "url",
-            "label": {
-              "ja": "WorkerマニフェストURL",
-              "en": "Worker manifest URL"
-            },
-            "advanced": true
-          },
-          {
-            "name": "worker_manifest_sha256",
-            "source": {
-              "kind": "module_default"
-            },
-            "type": "string",
-            "label": {
-              "ja": "WorkerマニフェストSHA-256",
-              "en": "Worker manifest SHA-256"
-            },
-            "advanced": true
-          },
-          {
             "name": "assets_manifest_url",
             "source": {
               "kind": "module_default"

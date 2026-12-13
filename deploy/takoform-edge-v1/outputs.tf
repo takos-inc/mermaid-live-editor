@@ -17,7 +17,6 @@ output "edge_resource_ids" {
   description = "Host-assigned Edge 1.0.0 Resource UIDs created for this installation."
   value = {
     worker            = edge_module_worker.app.id
-    worker_bundle     = edge_worker_bundle.app.id
     static_assets     = edge_static_asset_bundle.assets.id
     worker_version    = edge_worker_version.app.id
     worker_deployment = edge_worker_deployment.app.id
