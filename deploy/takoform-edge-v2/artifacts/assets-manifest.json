@@ -2,13 +2,13 @@
   "files": [
     {
       "path": "404.html",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/404.html",
-      "sha256": "8522579bb4f833fa06cd824c7ef4640e7ef7c1ae7c1a358fe40b468e305cbc64",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/404.html",
+      "sha256": "d1cfc80a0b3044badf8ca75cc8a2e55f0cb1d5edd570934752e19d54143dc12b",
       "mediaType": "text/html"
     },
     {
       "path": "_app/immutable/assets/0.DFLvFb2E.css",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/assets/0.DFLvFb2E.css",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/assets/0.DFLvFb2E.css",
       "sha256": "9ceca434c04545ac9b4b20893b62031b8623db852be208b0f28e2da6e988eebf",
       "mediaType": "text/css"
     },
@@ -176,7 +176,7 @@
     },
     {
       "path": "_app/immutable/chunks/BGIn6JRu.js",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/chunks/BGIn6JRu.js",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/chunks/BGIn6JRu.js",
       "sha256": "a67f4d2c1d27df61f7c2e038882abf3f89360a4a8a68892c1666770650a61864",
       "mediaType": "application/javascript"
     },
@@ -254,7 +254,7 @@
     },
     {
       "path": "_app/immutable/chunks/BjDJR9Ao.js",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/chunks/BjDJR9Ao.js",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/chunks/BjDJR9Ao.js",
       "sha256": "e289a88c827e1609ed8bd8157f37e08bca8bbd0d81819b48494e33d4184a24dc",
       "mediaType": "application/javascript"
     },
@@ -464,7 +464,7 @@
     },
     {
       "path": "_app/immutable/chunks/CzhR2K9q.js",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/chunks/CzhR2K9q.js",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/chunks/CzhR2K9q.js",
       "sha256": "1653342a7a7df5297732ef053c75f5d3e9cfc13411a46c2192ff4da4e7828139",
       "mediaType": "application/javascript"
     },
@@ -829,9 +829,9 @@
       "mediaType": "application/javascript"
     },
     {
-      "path": "_app/immutable/entry/app.pyjlZA3l.js",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/entry/app.pyjlZA3l.js",
-      "sha256": "d5342daba2cc93f02ea9a6caecec880583c7dd1b99fb8862e437ef13cdb25b60",
+      "path": "_app/immutable/entry/app.WKoOx5MB.js",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/entry/app.WKoOx5MB.js",
+      "sha256": "b41343342d8bc3c3f57683a2e32429b7f8e842fff0c57afb96a03736732486ea",
       "mediaType": "application/javascript"
     },
     {
@@ -848,7 +848,7 @@
     },
     {
       "path": "_app/immutable/nodes/0.DKnChsW6.js",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/nodes/0.DKnChsW6.js",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/nodes/0.DKnChsW6.js",
       "sha256": "d089417ce5b96e0b15e86e526c3412317179c4fa859d537cc572c26095ba9e1e",
       "mediaType": "application/javascript"
     },
@@ -860,7 +860,7 @@
     },
     {
       "path": "_app/immutable/nodes/2.B-mEwzt2.js",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/nodes/2.B-mEwzt2.js",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/nodes/2.B-mEwzt2.js",
       "sha256": "e7120558578b2d41bf28dbc43b57e342b30a22cd0e877efc5030663a3fa0694a",
       "mediaType": "application/javascript"
     },
@@ -871,20 +871,20 @@
       "mediaType": "application/javascript"
     },
     {
-      "path": "_app/immutable/nodes/4.cJz1zU13.js",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/nodes/4.cJz1zU13.js",
-      "sha256": "7785e9fe39518ba1b732f77429a4842e2eefe1c5351ded7b112c88b2e1a2e6e1",
+      "path": "_app/immutable/nodes/4.BDsa6mmy.js",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/nodes/4.BDsa6mmy.js",
+      "sha256": "6ca58571c5168e1948b343f1b5f366187094a4d50628b7da0debb82fa55c3632",
       "mediaType": "application/javascript"
     },
     {
       "path": "_app/immutable/nodes/5.BmKjTDPA.js",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/nodes/5.BmKjTDPA.js",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/nodes/5.BmKjTDPA.js",
       "sha256": "0a237ca31a0056ab954904f228fb576324c611849ebd5f13f24573d03922b24d",
       "mediaType": "application/javascript"
     },
     {
       "path": "_app/immutable/nodes/6.0r-WM9EH.js",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/nodes/6.0r-WM9EH.js",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/_app/immutable/nodes/6.0r-WM9EH.js",
       "sha256": "c7a08e971a578b5fe2babdea42dcd824fdba0e1ff591335a19a007a00b90b0a9",
       "mediaType": "application/javascript"
     },
@@ -902,14 +902,14 @@
     },
     {
       "path": "_app/version.json",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/_app/version.json",
-      "sha256": "5426d279e0003ad467ba72f35c2481499ceb9a30ff56e32398f7b512e164050d",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/_app/version.json",
+      "sha256": "d48d79cdbf2a9da0f0c5be16eea87f37d4239baf0ee589306bccc9212fb0e33a",
       "mediaType": "application/json"
     },
     {
       "path": "edit.html",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/edit.html",
-      "sha256": "5fcc6af0a196adec541bae71a5d184eaab400cc0dd2fdd558681e43b0548c5b8",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/edit.html",
+      "sha256": "83c53d0b79133c9d224c27f478485cda2d32782ac74e0d0f4e2afb62939350b1",
       "mediaType": "text/html"
     },
     {
@@ -932,8 +932,8 @@
     },
     {
       "path": "embed.html",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/embed.html",
-      "sha256": "24bcebd56f159ddadf488aefe6bd0d1fdaf6f761278f172118a4f28f6c55c47d",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/embed.html",
+      "sha256": "ec035febde8a4a9d4f854a2156d47fef5d5c0a77d2cc060dd7ce1388970a2254",
       "mediaType": "text/html"
     },
     {
@@ -992,8 +992,8 @@
     },
     {
       "path": "index.html",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/index.html",
-      "sha256": "fa997489c9da568a1a087fccab86d0e494df170d1d9802b76b9568048f651f46",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/index.html",
+      "sha256": "ceed428fa6249346c5897c89060bdd0d6b78e46d02dafbb259348c93cc743a92",
       "mediaType": "text/html"
     },
     {
@@ -1034,8 +1034,8 @@
     },
     {
       "path": "view.html",
-      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/452c6372f6d5262b21d8e0e67dec37c763d33ee1/deploy/takoform-edge-v2/artifacts/assets/view.html",
-      "sha256": "28ca42edee27e6451bc6fd3c213ca60b728a4ea06dca5f55acca3cdf5f8cf137",
+      "url": "https://raw.githubusercontent.com/takos-inc/mermaid-live-editor/68784ec4ff0af18581a270993dbbb6ff1cd524f1/deploy/takoform-edge-v2/artifacts/assets/view.html",
+      "sha256": "c6a6e0b314b778f31ce0233982b9b7b6d91c885bdc965272332e40c4aa42c380",
       "mediaType": "text/html"
     }
   ]
