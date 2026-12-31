@@ -13,6 +13,7 @@ const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url));
 
 export default defineConfig(
   includeIgnoreFile(gitignorePath),
+  { ignores: ['deploy/takoform-edge-v[12]/artifacts/**'] },
   js.configs.recommended,
   ...ts.configs.strict,
   ...ts.configs.stylistic,

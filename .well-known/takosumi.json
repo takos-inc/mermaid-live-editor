@@ -79,9 +79,7 @@
                 "subject": {
                   "source": "installing_principal"
                 },
-                "permissions": [
-                  "ui.open"
-                ],
+                "permissions": ["ui.open"],
                 "delivery": {
                   "type": "none"
                 }
@@ -166,9 +164,7 @@
                 "subject": {
                   "source": "installing_principal"
                 },
-                "permissions": [
-                  "ui.open"
-                ],
+                "permissions": ["ui.open"],
                 "delivery": {
                   "type": "none"
                 }

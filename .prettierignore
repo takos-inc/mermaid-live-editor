@@ -7,3 +7,5 @@ coverage/**
 __snapshots__/**
 snapshots.js
 pnpm-lock.yaml
+# Integrity-checked distributions must stay byte-for-byte identical.
+deploy/takoform-edge-v[12]/artifacts/**
