@@ -9,7 +9,7 @@
   import { isDarkTheme, type EmbedMode } from '#lib/util/embed.js';
   import { EMBED_IFRAME_SANDBOX, buildEmbedSnippets, buildEmbedUrls } from '#lib/util/embedCode.js';
   import { silentlySanitizeConfig } from '#lib/util/sanitize.js';
-  import { validatedState } from '#lib/util/state.svelte.js';
+  import { flushURLSubscription, inputState } from '#lib/util/state.svelte.js';
   import { copyToClipboard } from '#lib/util/util.js';
   import { asset, resolve } from '$app/paths';
   import CodeIcon from '~icons/material-symbols/code';
@@ -17,7 +17,9 @@
   import CopyButton from './CopyButton.svelte';
   import CopyInput from './CopyInput.svelte';
 
-  const sanitizedConfig = $derived(silentlySanitizeConfig(validatedState.current.mermaid));
+  let { menuItem = false }: { menuItem?: boolean } = $props();
+
+  const sanitizedConfig = $derived(silentlySanitizeConfig(inputState.mermaid));
   // Deliberate initial-value capture: the embed form seeds from the config at
   // mount time and then owns its values.
   // svelte-ignore state_referenced_locally
@@ -37,7 +39,7 @@
   // width/height, so typing in the size inputs only re-runs the snippet strings.
   const embedUrls = $derived(
     buildEmbedUrls({
-      code: validatedState.current.code,
+      code: inputState.code,
       config: sanitizedConfig,
       controls,
       grid,
@@ -52,7 +54,14 @@
 </script>
 
 <Dialog.Root>
-  <Dialog.Trigger class={buttonVariants({ size: 'sm' })}>Share</Dialog.Trigger>
+  <Dialog.Trigger
+    onclick={flushURLSubscription}
+    class={menuItem
+      ? 'flex w-full items-center justify-start gap-2 border-b-2 border-border-dark p-2 px-3 hover:bg-muted md:hidden'
+      : buttonVariants({ size: 'sm' })}>
+    {#if menuItem}<ShareIcon class="size-5" />{/if}
+    Share
+  </Dialog.Trigger>
   <Dialog.Content class="max-h-[90vh] overflow-y-auto sm:max-w-xl">
     <Dialog.Header>
       <Dialog.Title class="flex items-center gap-2 text-xl">

@@ -20,6 +20,7 @@
   import MenuIcon from '~icons/material-symbols/menu-rounded';
   import CommunityIcon from '~icons/material-symbols/person-play-outline-rounded';
   import MermaidChartIcon from './MermaidChartIcon.svelte';
+  import Share from './Share.svelte';
 
   interface MenuItem {
     label: string;
@@ -160,6 +161,7 @@
     <MenuIcon class="size-6" />
   </Popover.Trigger>
   <Popover.Content align="start" class="flex flex-col overflow-hidden border-2 p-0" sideOffset={16}>
+    <Share menuItem />
     {#each menuItems as { renderer, ...item } (item.label)}
       {@render renderer(item)}
     {/each}

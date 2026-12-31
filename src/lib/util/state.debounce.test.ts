@@ -1,10 +1,13 @@
 import type { State } from '#lib/types.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from './mermaid';
+import { deserializeState } from './serde';
 import {
+  initURLSubscription,
   inputState,
   markRenderEnded,
   markRenderStarted,
+  pendingReloadState,
   reportRenderTime,
   updateCode,
   updateCodeStore,
@@ -97,6 +100,60 @@ describe('keystroke updates once the last validate-and-render cycle was slow', (
     expect(parseMock).toHaveBeenCalledTimes(1);
     expect(parseMock).toHaveBeenCalledWith('graph TD\n  A --> B');
     expect(validatedState.current.code).toBe('graph TD\n  A --> B');
+  });
+
+  it('updates the share URL before deferred validation finishes', async () => {
+    initURLSubscription();
+    updateCode('graph TD\n  Fresh --> Link', { debounce: true });
+
+    expect(parseMock).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(250);
+    expect(parseMock).not.toHaveBeenCalled();
+    expect(deserializeState(window.location.hash.slice(1)).code).toBe('graph TD\n  Fresh --> Link');
+  });
+
+  it('recovers an unsent edit only on a reload of its old URL', () => {
+    initURLSubscription();
+    updateCode('graph TD\n  Pending --> Reload', { debounce: true });
+    const navigation = vi
+      .spyOn(performance, 'getEntriesByType')
+      .mockReturnValue([{ type: 'reload' } as PerformanceNavigationTiming]);
+    try {
+      expect(pendingReloadState()?.code).toBe('graph TD\n  Pending --> Reload');
+      window.sessionStorage.setItem(
+        'pendingCodeStoreState',
+        JSON.stringify({
+          pathname: window.location.pathname,
+          hash: window.location.hash,
+          state: { ...inputState, code: 'graph TD\n  This --> Tab' }
+        })
+      );
+      expect(pendingReloadState()?.code).toBe('graph TD\n  This --> Tab');
+      const oldHash = window.location.hash;
+      const oldUrl = `${window.location.pathname}${window.location.search}${oldHash}`;
+      window.history.replaceState(null, '', '#different-link');
+      expect(pendingReloadState()).toBeUndefined();
+      window.history.replaceState(null, '', `/view${oldHash}`);
+      expect(pendingReloadState()).toBeUndefined();
+      window.history.replaceState(null, '', oldUrl);
+      window.sessionStorage.setItem('pendingCodeStoreState', '{invalid');
+      expect(pendingReloadState()).toBeUndefined();
+    } finally {
+      navigation.mockRestore();
+    }
+  });
+
+  it('keeps editing if tab storage refuses the pending draft', () => {
+    initURLSubscription();
+    const setItem = vi.spyOn(window.sessionStorage, 'setItem').mockImplementation(() => {
+      throw new Error('storage unavailable');
+    });
+    try {
+      expect(() => updateCode('graph TD\n  Still --> Editable', { debounce: true })).not.toThrow();
+      expect(inputState.code).toBe('graph TD\n  Still --> Editable');
+    } finally {
+      setItem.mockRestore();
+    }
   });
 
   it('collapse a burst into one validation of the last value', async () => {

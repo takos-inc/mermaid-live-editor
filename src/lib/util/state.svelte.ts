@@ -17,6 +17,54 @@ import { formatJSON, pakoSerde, serializeState } from './serde';
 export { defaultState };
 
 const CODE_STORE_KEY = 'codeStore';
+const PENDING_STATE_KEY = 'pendingCodeStoreState';
+interface PendingState {
+  pathname: string;
+  hash: string;
+  state: State;
+}
+const pendingState = (): PendingState | undefined => {
+  try {
+    const raw = sessionStorage.getItem(PENDING_STATE_KEY);
+    if (!raw) return undefined;
+    const value: unknown = JSON.parse(raw);
+    if (!value || typeof value !== 'object') return undefined;
+    const candidate = value as Partial<PendingState>;
+    if (
+      typeof candidate.pathname !== 'string' ||
+      typeof candidate.hash !== 'string' ||
+      !candidate.state ||
+      typeof candidate.state.code !== 'string' ||
+      typeof candidate.state.mermaid !== 'string'
+    ) {
+      return undefined;
+    }
+    return candidate as PendingState;
+  } catch {
+    return undefined;
+  }
+};
+const setPendingState = (state: State): void => {
+  try {
+    sessionStorage.setItem(
+      PENDING_STATE_KEY,
+      JSON.stringify({
+        pathname: location.pathname,
+        hash: location.hash,
+        state
+      } satisfies PendingState)
+    );
+  } catch {
+    // Storage may be unavailable; normal editing still works.
+  }
+};
+const clearPendingState = (): void => {
+  try {
+    sessionStorage.removeItem(PENDING_STATE_KEY);
+  } catch {
+    // Storage may be unavailable; normal editing still works.
+  }
+};
 const viewPath = resolve('view').replace(/\/$/, '');
 
 const shouldPersistInputState = (): boolean =>
@@ -155,12 +203,14 @@ const processState = async (state: State) => {
   return processed;
 };
 
-// Replaces the old URL-hash store subscription; assigned by initURLSubscription.
-let updateHash: ((serialized: string) => void) | undefined;
+// URL state follows the input independently of the slower parse/render cycle.
+// Keep the bounded URL-write cadence while the user types.
+let updateHash: (() => void) | undefined;
+let flushHash: (() => void) | undefined;
+let cancelHash: (() => void) | undefined;
 
 // Snapshot the input state and asynchronously re-validate it, publishing the
-// result to `validatedState` (and the URL hash, once initURLSubscription has
-// run). update() bumps processingVersion on every mutation, so a result whose
+// result to `validatedState`. update() bumps processingVersion on every mutation, so a result whose
 // input changed while the parse was running is dropped: publishing it would
 // make the editors overwrite newer keystrokes, and the update that changed the
 // input has already queued its own validation.
@@ -182,7 +232,6 @@ const validate = (): void => {
     }
     validatedCurrent = processed;
     validatedVersion = version;
-    updateHash?.(processed.serialized);
     syncManagedTheme(processed.diagramType);
   });
 };
@@ -260,8 +309,15 @@ const update = (mutate: (state: State) => void, options: UpdateOptions = {}): vo
     mutate(input);
     processingVersion++;
     if (shouldPersistInputState()) {
-      writeJSON(CODE_STORE_KEY, $state.snapshot(input));
+      const snapshot = $state.snapshot(input) as State;
+      writeJSON(CODE_STORE_KEY, snapshot);
+      if (updateHash) {
+        // A reload can start before the debounced URL write. This tab's draft
+        // must not be taken from another tab's shared localStorage codeStore.
+        setPendingState(snapshot);
+      }
     }
+    updateHash?.();
     const delayMs = options.debounce ? getValidationDelayMs() : 0;
     if (delayMs > 0) {
       lastKeystrokeAt = Date.now();
@@ -441,10 +497,31 @@ export const replaceInputState = (next: State): void => {
 };
 
 export const initURLSubscription = (): void => {
-  updateHash = debounce((serialized: string) => {
-    history.replaceState(undefined, '', `#${serialized}`);
-  }, 250);
-  updateHash(validatedCurrent.serialized);
+  cancelHash?.();
+  const publish = () => {
+    history.replaceState(undefined, '', `#${serializeState($state.snapshot(input))}`);
+    clearPendingState();
+  };
+  const debounced = debounce(publish, 250);
+  updateHash = debounced;
+  flushHash = () => debounced.flush();
+  cancelHash = () => debounced.cancel();
+  updateHash();
+};
+
+/** Publish the latest input before the user copies a share link. */
+export const flushURLSubscription = (): void => {
+  flushHash?.();
+};
+
+/** Recover a persisted edit only when this tab reloaded its still-stale URL. */
+export const pendingReloadState = (): State | undefined => {
+  const navigation = performance.getEntriesByType('navigation')[0] as
+    PerformanceNavigationTiming | undefined;
+  if (navigation?.type !== 'reload') return undefined;
+  const pending = pendingState();
+  if (pending?.pathname !== location.pathname || pending.hash !== location.hash) return undefined;
+  return pending.state;
 };
 
 export const verifyState = (): void => {

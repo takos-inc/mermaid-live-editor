@@ -3,10 +3,15 @@ import { C } from '#lib/constants.js';
 import type { State } from '#lib/types.js';
 import { MCBaseURL } from './env';
 import { ingestHash, ingestLocation, type IngestAdapters } from './fileLoaders/ingest';
-import { deserializeState, formatJSON } from './serde';
+import { deserializeState, formatJSON, serializeState } from './serde';
 import { initLoading } from './loading.svelte';
 import { applyMigrations } from './migrations.svelte';
-import { initURLSubscription, updateCodeStore, verifyState } from './state.svelte';
+import {
+  initURLSubscription,
+  pendingReloadState,
+  updateCodeStore,
+  verifyState
+} from './state.svelte';
 import { getAnalyticsSafeUrl, initAnalytics, plausible } from './stats';
 
 export const getDomain = (url?: string): string => {
@@ -54,9 +59,15 @@ export const loadTrustedState = (serialized: string): void => {
 
 export const initHandler = async (): Promise<void> => {
   applyMigrations();
+  const pending = pendingReloadState();
   const { state, revisions } = await initLoading(
     'Loading diagram...',
-    ingestLocation(window.location, browserIngestAdapters)
+    pending
+      ? Promise.resolve({
+          state: ingestHash(serializeState(pending), browserIngestAdapters),
+          revisions: []
+        })
+      : ingestLocation(window.location, browserIngestAdapters)
   );
   setLoaderEntries(revisions);
   applyIncoming(state);
